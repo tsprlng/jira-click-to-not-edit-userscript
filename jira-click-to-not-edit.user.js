@@ -13,6 +13,18 @@ document.addEventListener('click',
       return;  // allow normal click-to-edit when key is held
     }
     var e = event.target;
+    // Allow images and attachment cards to open their native previews.
+    if (e instanceof Element && e.closest([
+        'img',
+        'video',
+        'audio',
+        '[data-node-type="media"]',
+        '[data-node-type="mediaInline"]',
+        '[data-testid="media-card-view"]',
+        '[data-testid="media-file-card-view"]'
+    ].join(','))) {
+        return;
+    }
     if (e.tagName=='A'){
       return;  // allow normal click on normal hyperlinks
     }
